@@ -1,0 +1,122 @@
+@theme {
+  --animate-arrive: arrive 0.6s ease-out backwards;
+  --animate-orbit: revolve 32s linear infinite;
+  --animate-travel: travel 12s linear infinite;
+  --animate-twinkle: twinkle 3s ease-in-out infinite;
+  --animate-cursor: blink 1.2s steps(1) infinite;
+  --animate-star: blink 3s ease-in-out infinite;
+  --animate-steam: rise 3s ease-out infinite;
+  --animate-marker: marker-pop 0.65s ease-out both;
+  --animate-slide: slide-in 0.78s cubic-bezier(0.2, 0.65, 0.35, 1) backwards;
+  --animate-trace: trace-line 1s linear both;
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: 0 16px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes revolve {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  @keyframes travel {
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
+
+  @keyframes twinkle {
+    50% {
+      opacity: 0.4;
+      scale: 0.72;
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0.15;
+    }
+  }
+
+  @keyframes rise {
+    0% {
+      opacity: 0;
+      translate: 0 2px;
+    }
+    35% {
+      opacity: 0.8;
+    }
+    100% {
+      opacity: 0;
+      translate: 2px -9px;
+    }
+  }
+
+  @keyframes trace-line {
+    from {
+      scale: 1 0;
+    }
+    to {
+      scale: 1 1;
+    }
+  }
+
+  @keyframes marker-pop {
+    0% {
+      scale: 0;
+    }
+    55% {
+      scale: 1.6;
+    }
+    100% {
+      scale: 1;
+    }
+  }
+
+  @keyframes slide-in {
+    0% {
+      transform: translate(var(--offset, clamp(58px, 8vw, 110px)), 16px);
+      opacity: 0;
+    }
+    42% {
+      opacity: 1;
+    }
+    78% {
+      transform: translate(
+        calc(var(--offset, clamp(58px, 8vw, 110px)) * -0.05),
+        -1px
+      );
+    }
+    100% {
+      transform: translate(0, 0);
+    }
+  }
+}
+
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: var(--animate-arrive);
+      animation-timeline: view();
+      animation-range: entry 0% cover 12%;
+    }
+  }
+}
+
+@utility trace-on-scroll {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: var(--animate-trace);
+      animation-timeline: view();
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+  }
+}

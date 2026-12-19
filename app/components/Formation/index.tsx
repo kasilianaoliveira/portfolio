@@ -1,38 +1,12 @@
-import { Text } from "../Text";
-
-const ENTERPRISES = [
+export const formation = [
   {
-    university: 'Universidade Federal do Ceará',
-    course: 'Sistemas de Informação',
-    type: 'Bacharelado',
-    year: '2019 - 2023',
+    date: "Em andamento", category: "Estudos", name: "PycodeBR",
+    role: "IA Master · Inteligência Artificial com Python",
+    details: ["Estudo integração de modelos de linguagem, agentes e busca em documentos com RAG e LangChain."],
+  },
+  {
+    date: "2019 — 2023", category: "Formação", name: "Universidade Federal do Ceará",
+    role: "Bacharelado em Sistemas de Informação · Campus Quixadá",
+    details: ["No PET-SI, participei da organização de eventos de tecnologia, da escrita de artigos e do desenvolvimento de projetos."],
   },
 ];
-
-
-export function Formation() {
-  return (
-    <div id="formacao">
-      <Text classname="text-center">Formação</Text>
-      {ENTERPRISES.map((item) => (
-        <div className="flex flex-col items-center justify-center 
-        bg-[#1E0044] mb-8 md:w-full m-auto rounded-2xl p-5 transition-transform duration-600
-          ease-out hover:scale-105 hover:shadow-lg"
-          key={item.university}>
-          <div className="w-full flex items-center justify-between">
-            <div className="flex items-center gap-5">
-              <div className="flex flex-col gap-1">
-                <span className="font-semibold">{item.course}</span>
-                <span className="text-sm text-purple-100/70 text-wrap">{item.university}</span>
-                <span className="text-sm text-purple-100/70 text-wrap">{item.type}</span>
-              </div>
-            </div>
-            <div className="w-40 text-purple-100/50 text-end text-sm">
-              <span>{item.year}</span>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}

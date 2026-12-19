@@ -1,9 +1,12 @@
+import { FiArrowUp } from "react-icons/fi";
+
 export function Footer() {
   return (
-    <footer className="flex items-center justify-center p-5 text-purple-100/50 border-t border-purple-300/20">
-      <span>
-        &copy; 2026 Kasiliana Oliveira. Todos os direitos reservados.
-      </span>
+    <footer className="flex items-center justify-between border-t border-line py-6.5 text-[0.74rem] text-muted tablet:text-[0.87rem]">
+      <span>© {new Date().getFullYear()} Kasiliana Oliveira</span>
+      <a href="#inicio">
+        Voltar ao topo <FiArrowUp />
+      </a>
     </footer>
-  )
+  );
 }
